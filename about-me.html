@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evelyn Boadu | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* General Glassmorphism */
+    .glass {
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Transparent glass for HERO only */
+    .glass-hero {
+      background: rgba(0, 0, 0, 0); /* fully transparent */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(8px);
+      border: none;
+      box-shadow: none;
+    }
+
+    body {
+      background-color: #ffffff; /* white */
+    }
+
+    .nav-bar {
+      background: rgba(245, 245, 245, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #d1d5db;
+    }
+      
+    
+.highlight-tagline { 
+  background-color: #f3f5f9; 
+  border-left: 6px solid #041055;
+   color: #1c2237; 
+   padding: 1rem 1.5rem;
+    margin-top: 2rem; font-size: 1.1rem; 
+    font-weight: 600; border-radius: 12px; }
+
+  </style>
+</head>
+<body class="text-black flex flex-col min-h-screen">
+
+  <!-- Navigation Bar -->
+  <nav class="fixed top-0 w-full z-50 nav-bar shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="text-black font-extrabold text-2xl tracking-wide">
+          Evelyn Boadu
+        </div>
+        <div class="space-x-6">
+          <a href="index.html" class="text-black hover:text-blue-600 font-medium">Home</a>
+          <a href="#about" class="text-black hover:text-blue-600 font-medium">About Me</a>
+          <a href="projects.html" class="text-black hover:text-blue-600 font-medium">Projects</a>
+          <a href="contact.html" class="text-black hover:text-blue-600 font-medium">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+<header class="relative py-40 px-6 sm:px-12 md:px-24 mt-16 bg-cover bg-center" 
+  style="background-image: url('https://i.pinimg.com/1200x/f0/f1/7a/f0f17ad3290a44a99dc640244f8784fd.jpg');">
+  <div class="glass-hero max-w-6xl mx-auto p-10 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-10">
+    
+    <!-- LEFT: Text & Buttons -->
+    <div class="md:w-1/2">
+      <h1 class="text-4xl font-extrabold leading-tight mb-4 text-white">
+        Turning Data into Insights and Insights into Impact
+      </h1>
+      <p class="mb-6 text-lg" style="color: #FFFDD0;">
+        Innovate, Create, Inspire: My Journey.
+      </p>
+      <div class="flex gap-4">
+        <a href="https://linkedin.com/in/evelyn-s-boadu-dataanalyst" target="_blank" 
+           class="bg-blue-900 text-white px-5 py-3 rounded-lg shadow hover:bg-blue-800 transition">
+          LinkedIn
+        </a>
+        <a href="https://github.com/Lady-Evelyn" target="_blank" 
+           class="bg-white border border-blue-900 text-blue-900 px-5 py-3 rounded-lg shadow hover:bg-blue-50 transition">
+          GitHub
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Icon Highlights -->
+    <div class="md:w-1/2 space-y-6">
+      <div class="flex items-start gap-4">
+        <div class="p-3 bg-blue-100 rounded-xl"> 💡 </div>
+        <p class="text-white">Showcasing projects that demonstrate problem-solving and technical expertise.</p>
+      </div>
+      <div class="flex items-start gap-4">
+        <div class="p-3 bg-yellow-100 rounded-xl"> 📊 </div>
+        <p class="text-white">Transforming complex datasets into insights that fuel smarter, faster decisions.</p>
+      </div>
+      <div class="flex items-start gap-4">
+        <div class="p-3 bg-green-100 rounded-xl"> 🤝 </div>
+        <p class="text-white">Helping organisations bridge the gap between raw numbers and meaningful growth.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+  <!-- About Me Section -->
+  <section id="about" class="py-16 px-6 sm:px-12 md:px-24">
+    <div class="glass max-w-6xl mx-auto p-10 rounded-2xl flex flex-col md:flex-row items-center gap-10 border border-gray-300">
+      <!-- IMAGE LEFT -->
+      <div class="md:w-1/2 w-full flex justify-center">
+        <img src="images/we go.jpg" alt="Evelyn Boadu" class="rounded-xl shadow-xl w-full max-w-xs md:max-w-sm" />
+      </div>
+      <!-- TEXT RIGHT -->
+      <div class="md:w-1/2 w-full">
+        <h2 class="text-3xl font-bold mb-4">About Me</h2>
+      <p class="mb-4">In today’s data-driven world, making informed decisions goes beyond simply collecting numbers,it is about understanding what the data is saying.<br> With a strong foundation in data cleaning, visualization,reporting and management, I help organisations transform raw data into clear,<strong> actionable insights.</strong></p>
+        <p class="mb-4">Hello, I am <strong>Evelyn Boadu</strong>,a Data Analyst passionate about turning raw data into meaningful stories that drive impact.</p>
+        <p class="mb-4">Whether I am cleaning messy datasets, designing dashboards, or performing deep-dive analysis, my work bridges the gap between complex data and strategic outcomes. <br> My aim is simple: to make data not just accessible,<strong>but powerful.</strong> </p>
+        <div class="mb-6"><strong>If you're looking for an expert who can turn complex data into strategic insights that drive growth, then I am your all-in-one option in the field.</div>
+</strong>
+        <div class="highlight-tagline"> <strong>Fun fact</strong>: My HR at Sesi Tech once said, "You love working on challenging datasets because it gives you the chance to push beyond your limits and think outside the box." I couldn't agree more that solving complex problems through data is what truly fuels my passion.!
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools Section -->
+  <section class="py-16 px-6">
+    <div class="glass max-w-6xl mx-auto p-10 rounded-2xl border border-gray-300 shadow-md">
+      <h2 class="text-3xl font-bold mb-8 text-center">Tools I Use</h2>
+      <div class="flex justify-center items-center gap-6 flex-wrap">
+        <img src="icons/powerbi.jpeg" alt="Power BI" class="h-20 w-20 object-contain rounded-lg shadow-md">
+        <img src="icons/excel.jpeg" alt="Excel" class="h-20 w-20 object-contain rounded-lg shadow-md">
+        <img src="icons/sql.png" alt="SQL" class="h-20 w-20 object-contain rounded-lg shadow-md">
+        <img src="icons/python.png" alt="Python" class="h-20 w-20 object-contain rounded-lg shadow-md">
+        <img src="icons/tableau.png" alt="Tableau" class="h-20 w-20 object-contain rounded-lg shadow-md">
+       <img src="icons/looker.png" alt="Looker" class="h-20 w-20 object-contain rounded-lg shadow-md">
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey & Milestones -->
+  <section id="journey" class="py-16 px-6">
+    <div class="glass max-w-6xl mx-auto p-10 rounded-2xl border border-gray-300">
+      <h3 class="text-3xl font-bold text-center mb-6">My Journey & Milestones</h3>
+      <p class="text-center mb-20">Explore the key moments and significant achievements that have shaped my path. Each step reflects my dedication to growth and innovation.</p>
+
+
+
+      <div class="relative border-l-4 border-[#0b0c2a] pl-8 space-y-10">
+        <div>
+          <span class="absolute -left-4 w-8 h-8 bg-[#0b0c2a] rounded-full"></span>
+          <h4 class="text-xl font-semibold">2022 - Programs Associate</h4><br>
+          <h5 class="text-black-300 font-semibold"> Yison Tech Hub</h5><br>
+    <ul class="list-disc list-inside mt-2 space-y-2 text-black-700">
+      <li>Yison Tech Hub – supported tech initiatives and gained experience in program management.</li>
+      <li>Led outreach efforts that increased program participation by over 20%.</li>
+      <li>Built strong foundations in communication, stakeholder engagement, and project reporting.</li>
+    </ul>
+
+        </div>
+        <div>
+          <span class="absolute -left-4 w-8 h-8 bg-[#0b0c2a] rounded-full"></span>
+          <h4 class="text-xl font-semibold">2023 - Transitioned to Data Analytics</h4><br>
+          <h5 class="text-black-300 font-semibold">Only Quality Data Training</h5><br>
+      <li>Began exploring SQL, Excel, and visualization tools to analyze and interpret data.</li>
+      <li>Built dashboards to visualize business KPIs and trends.</li>
+      <li>Gained exposure to cleaning and structuring raw datasets for actionable insights.</li>
+      <li>Developed an interest in using data for impact-driven projects.</li><br>
+          <h5 class="text-black-300 font-semibold">Intern Career- Power BI  Associate</h5><br>
+      <li>Gained hands-on experience building interactive dashboards and reports for sample business cases.</li>
+      <li>Learned DAX formulas, data modeling, and visualization best practices.</li>
+      <li>Collaborated remotely with mentors to improve reporting accuracy and presentation quality.</li>
+      <li>Strengthened confidence in translating raw data into meaningful insights for stakeholders.</li>
+    </ul>
+
+
+        </div>
+        <div>
+          <span class="absolute -left-4 w-8 h-8 bg-[#0b0c2a] rounded-full"></span>
+          <h4 class="text-xl font-semibold">2024 - Data & BI Analyst</h4><br>
+          <h5 class="text-black-300 font-semibold">Sesi Technologies Ltd</h5><br>
+      <li>Designed and deployed Power BI dashboardsfor real-time monitoring of business operations.</li>
+      <li>Supported field teams by transforming raw agricultural data into actionable insights.</li>
+      <li>Automated data cleaning processes, reducing reporting time by 30%.</li>
+      <li>Collaborated with leadership to present data-driven recommendations for business growth.</li>
+      <li>Strengthened skills in ETL processes, data modeling, and stakeholder reporting.</li>
+
+        </div>
+        <div>
+          <span class="absolute -left-4 w-8 h-8 bg-[#0b0c2a] rounded-full"></span>
+          <h4 class="text-xl font-semibold">Future Goals</h4>
+      <li>Become a leading Data & Growth Analyst driving insights across Africa.</li>
+      <li>Build expertise in machine learning and AI-driven analytics to solve complex problems.</li>
+      <li>Mentor aspiring data professionals and contribute to open data initiatives.</li>
+      <li>Lead projects that improve food security, climate resilience, and digital transformation across the continent.</li>
+      <li>Pursue advanced studies in Information Systems / Data Science to deepen strategic decision-making skills.</li>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-white py-10 mt-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+      <!-- Left Section -->
+      <div class="mb-6 md:mb-0 text-center md:text-left">
+        <h3 class="text-xl font-semibold mb-2">Evelyn Boadu</h3>
+        <p class="text-gray-400">Data & Growth Analyst</p>
+      </div>
+
+      <!-- Middle Section -->
+      <div class="mb-6 md:mb-0">
+        <div class="flex justify-center space-x-6">
+          <a href="#" class="text-gray-400 hover:text-white transition">LinkedIn</a>
+          <a href="#" class="text-gray-400 hover:text-white transition">GitHub</a>
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div class="text-center md:text-right">
+        <p class="text-gray-400">Get in touch:</p>
+        <a href="mailto:sboaduevelyn@gmail.com" class="text-white font-semibold">sboaduevelyn@gmail.com</a>
+      </div>
+    </div>
+    
+    <!-- Copyright -->
+    <div class="max-w-6xl mx-auto px-6 mt-8 pt-8 border-t border-gray-800">
+      <div class="text-center text-gray-500 text-sm">
+        © 2025 Evelyn Boadu. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

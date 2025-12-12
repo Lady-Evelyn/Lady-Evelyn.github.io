@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Portfolio | Evelyn Boadu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Glassmorphism */
+    .glass-hero {
+      background: rgba(255, 255, 255, 0);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: none;
+      box-shadow: none;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      max-width: 85%;
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+
+      max-width: 75%; /* restrict width to 75% of parent */
+      margin: 0 auto; /* center it horizontally */
+    }
+
+    body {
+      background-color: #faf9f6;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .nav-bar {
+      background: rgba(245, 245, 245, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #d1d5db;
+    }
+
+    .highlight-tagline { 
+      background-color: #f3f5f9; 
+      border-left: 6px solid #0a0f2c;
+      color: #1c2237; 
+      padding: 1rem 1.5rem;
+      margin-top: 2rem; 
+      font-size: 1.1rem; 
+      font-weight: 600; 
+      border-radius: 12px; 
+    }
+    
+    .back-to-top {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 99;
+      border: none;
+      outline: none;
+      background-color: #010c4b;
+      color: white;
+      cursor: pointer;
+      padding: 15px;
+      border-radius: 50%;
+      font-size: 18px;
+      width: 50px;
+      height: 50px;
+      text-align: center;
+      line-height: 20px;
+    }
+
+    .back-to-top:hover {
+      background-color: #1c2237;
+    }
+    
+    .section-spacing {
+      padding: 5rem 0;
+    }
+    
+    .glass-header {
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      position: relative;
+      width: 95%; /* Increased to 95% of the page */
+      margin: 0 auto; /* Center the header */
+      padding: 1rem;
+    }
+    
+    /* Grey accent on the left side */
+    .glass-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 8px;
+      background-color: #0b0b2c;
+      border-radius: 4px 0 0 4px;
+    }
+    
+    .project-section {
+      margin-bottom: 2rem;
+    }
+    
+    .portfolio-image {
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      object-fit: cover;
+      width: 100%;
+      height: 100%; /* Make height match container */
+      max-width: none; /* Remove max-width constraint */
+    }
+    
+    /* Ensure text and image containers have similar height */
+    .text-container, .image-container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .image-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+    
+    /* Equal height alignment */
+    .equal-height-container {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    @media (min-width: 768px) {
+      .equal-height-container {
+        flex-direction: row;
+      }
+      
+      /* Set both columns to 50% width on medium screens and up */
+      .text-container.md\:w-2\/3 {
+        width: 50%;
+      }
+      
+      .image-container.md\:w-1\/3 {
+        width: 50%;
+      }
+    }
+    
+    .equal-height-column {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Custom styling for the project section */
+    .project-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #0a0f2c;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+      text-align: center;
+      margin-bottom: 2rem;
+      display: block;
+      width: 100%;
+    }
+    
+    .project-subtitle {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #000000;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+    }
+    
+    .project-text {
+      color: #000000;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    
+    .project-list {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      color: #000000;
+      line-height: 1.6;
+    }
+    
+    .project-list li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .project-highlight {
+      background-color: #f3f4f6;
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-left: 4px solid #0a0f2c;
+      margin: 1.5rem 0;
+    }
+    
+    /* Hero section with visible background */
+    .hero-section {
+      background-image: url('images/desk.jpg');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    
+    .hero-overlay {
+      background-color: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+    
+    /* Center image in the middle of content */
+    .image-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+    }
+    
+    /* Project navigation */
+    .project-nav {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .project-nav a {
+      margin: 0.5rem;
+      padding: 0.5rem 1rem;
+      background-color: #f3f4f6;
+      border-radius: 0.375rem;
+      color: #374151;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    
+    .project-nav a:hover {
+      background-color: #0a0f2c;
+      color: white;
+    }
+    
+    /* Project container spacing */
+    .project-container {
+      margin-bottom: 4rem;
+    }
+    
+    /* Centered image styling */
+    .centered-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body class="text-black flex flex-col min-h-screen">
+
+  <!-- Navigation Bar -->
+  <nav class="fixed top-0 w-full z-50 nav-bar shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <div class="text-black font-extrabold text-2xl tracking-wide">
+          Evelyn Boadu
+        </div>
+        <div class="space-x-6">
+          <a href="index.html" class="text-black hover:text-blue-600 font-medium">Home</a>
+          <a href="#projects" class="text-black hover:text-blue-600 font-medium">Projects</a>
+          <a href="about-me.html" class="text-black hover:text-blue-600 font-medium">About Me</a>
+          <a href="contact.html" class="text-black hover:text-blue-600 font-medium">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section with visible background -->
+  <header class="relative py-40 px-6 sm:px-12 md:px-24 mt-16 hero-section">
+    <div class="hero-overlay"></div>
+    <div class="glass-hero max-w-6xl mx-auto p-10 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-10 relative z-10">
+      
+      <!-- LEFT: Text & Buttons -->
+      <div class="md:w-1/2">
+        <h1 class="text-4xl font-extrabold leading-tight mb-4 text-white">
+          Unlocking Value Through Data Analytics
+        </h1>
+        <p class="mb-6 text-lg text-white">
+          Explore cutting-edge projects and insights.
+        </p>
+        <div class="flex gap-4">
+          <a href="https://linkedin.com/in/evelyn-s-boadu-dataanalyst" target="_blank" 
+            class="bg-blue-900 text-white px-5 py-3 rounded-lg shadow hover:bg-blue-800 transition">
+            LinkedIn
+          </a>
+          <a href="https://github.com/Lady-Evelyn" target="_blank" 
+            class="bg-white border border-blue-900 text-blue-900 px-5 py-3 rounded-lg shadow hover:bg-blue-50 transition">
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Highlights -->
+      <div class="md:w-1/2 space-y-6">
+        <div class="flex items-start gap-4">
+          <div class="p-3 bg-blue-100 rounded-xl"> 💡 </div>
+          <p class="text-white">A collection of projects that highlight my ability to transform complex datasets into clear, actionable solutions.</p>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="p-3 bg-yellow-100 rounded-xl"> 📊 </div>
+          <p class="text-white">Demonstating proficiency across industries with innovative techniques and impactful results.</p>
+        </div>
+        <div class="flex items-start gap-4">
+          <div class="p-3 bg-green-100 rounded-xl"> 🚀 </div>
+          <p class="text-white">My analytics journey focuses on unlocking opportunities that help organisations scale and thrive.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Projects Navigation -->
+  <section class="py-8 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="project-nav">
+        <a href="#telecom-churn">Telecom Churn</a>
+        <a href="#motor-theft">Motor Theft</a>
+        <a href="#expressmart-sales">ExpressMart Sales</a>
+        <a href="#bank-term-deposit"> Bank Term Deposit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Section -->
+  <section id="projects" class="section-spacing px-6 sm:px-12 md:px-24">
+    <div class="max-w-6xl mx-auto">
+      
+      <!-- Telecom Churn Project - Image on Right -->
+      <div id="telecom-churn" class="project-container">
+        <div class="glass max-w-6xl mx-auto p-10 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-12">
+          
+          <!-- Text Content (Left) -->
+          <div class="text-container equal-height-column md:w-2/3">
+                  <h1 class="project-title text-3xl font-bold mb-6" style="color:#0a0f2c;">Telecom Customer Churn Analysis</h1>
+
+            
+            <!-- Project Highlight -->
+            <div class="project-highlight mb-8">
+              <p class="project-text" style="color: #0a0f2c;">
+                Customer churn remains a major challenge in the telecom industry, especially in emerging markets. This project focuses on analyzing customer churn data from a telecommunications company in the USA to uncover trends, patterns, service satisfaction, and key drivers of churn.
+              </p>
+            </div>
+
+            <!-- Why This Project Matters -->
+           
+              Globally the telecom industry faces intense competition with customer acquisition costs being 5-10 times higher than retention costs. Understanding churn drivers helps companies:
+            </p>
+            <div class="space-y-4 mb-8">
+              <ul class="project-list">
+                <li>Reduce revenue loss from customer attrition</li>
+                <li>Improve customer retention strategies</li>
+                <li>Optimize marketing spend by targeting high-risk customers</li>
+                <li>Enhance customer satisfaction and loyalty</li>
+                <li>Make data-driven decisions about service improvements</li>
+              </ul>
+              <p class="project-text">
+                In emerging markets where telecom penetration is still growing, these insights can help companies maintain sustainable growth while improving service quality.
+              </p>
+            </div>
+            
+            <!-- Way Forward & Study Gaps -->
+          
+            <div class="space-y-4 mb-8">
+              <p class="project-text">
+                While this analysis provided valuable insights, several areas warrant further investigation:
+              </p>
+              <ul class="project-list">
+                <li><strong>Temporal Patterns:</strong> How seasonal factors affect churn rates throughout the year.</li>
+                <li><strong>Competitor Analysis:</strong> Incorporating market data on competitor promotions and pricing changes.</li>
+                <li><strong>Customer Sentiment:</strong> Integrating social media and customer feedback data for richer insights.</li>
+                <li><strong>Predictive Modeling:</strong> Developing more sophisticated machine learning models for churn prediction.</li>
+                <li><strong>Intervention Testing:</strong> Measuring the effectiveness of different retention strategies.</li>
+              </ul>
+              <p class="project-text">
+                Future work could also explore the economic impact of churn reduction strategies and their ROI for telecom companies.
+              </p>
+            </div>
+            
+            <div class="text-center mt-8">
+              <a href="https://github.com/Lady-Evelyn/Telecom-Customer-Churn-Analysis" target="_blank" class="inline-block bg-blue-900 text-white px-6 py-3 rounded hover:bg-blue-800">View on GitHub</a>
+            </div>
+          </div>
+          
+          <!-- Image Section (Right) -->
+          <div class="image-container equal-height-column md:w-1/2 flex justify-center">
+            <div class="image-content">
+              <div class="centered-image">
+                <img src="https://i.pinimg.com/736x/33/72/a9/3372a9c4642e7af46bbb20d413c31045.jpg" alt="Evelyn Boadu" class="portfolio-image" style="max-width: 90%;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Motor Theft Project - Image on Left -->
+      <div id="motor-theft" class="project-container mt-16">
+        <div class="glass max-w-6xl mx-auto p-10 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-12">
+          
+          <!-- Image Section (Left) -->
+          <div class="image-container equal-height-column md:w-1/3">
+            <div class="image-content">
+              <div class="centered-image">
+                <img src="https://i.pinimg.com/736x/5d/e8/ca/5de8ca79801b684b681f0d147aefc231.jpg" alt="Motor Theft Analysis" class="portfolio-image" style="max-width: 90%;">
+              </div>
+            </div>
+          </div>
+          
+          <!-- Text Content (Right) -->
+          <div class="text-container equal-height-column md:w-2/3">
+                  <h1 class="project-title text-2xl md:text-3xl font-bold mb-6 whitespace-nowrap" style="color:#0a0f2c;">
+  Motor Vehicle Theft Analysis
+</h1>
+
+            
+            <!-- Project Highlight -->
+            <div class="project-highlight mb-8">
+              <p class="project-text" style="color: #0a0f2c;">
+                Motor vehicle theft remains a persistent issue in New Zealand, affecting individuals, insurance companies, and law enforcement. This project analyzes stolen vehicle data to uncover patterns, regional trends, and identify the most targeted vehicle types to help authorities and vehicle owners mitigate theft risks.
+              </p>
+            </div>
+            
+            <!-- Why This Project Matters -->
+            <div class="space-y-4 mb-8">
+              <p class="project-text">
+                Vehicle theft has significant economic and social impacts:
+              </p>
+              <ul class="project-list">
+                <li>NZ loses approximately $150 million annually to vehicle theft</li>
+                <li>Only about 50% of stolen vehicles are recovered</li>
+                <li>Theft affects insurance premiums for all vehicle owners</li>
+                <li>Stolen vehicles are often used in other crimes</li>
+                <li>Identification of patterns can help optimize police patrols</li>
+              </ul>
+              <p class="project-text">
+                This analysis provides actionable insights for law enforcement, insurance companies, and vehicle owners to implement preventive measures.
+              </p>
+            </div>
+            
+            <div class="space-y-4 mb-8">
+              <p class="project-text">
+                Potential areas for further research and improvement:
+              </p>
+              <ul class="project-list">
+                <li><strong>Predictive Modeling:</strong> Developing theft prediction models for high-risk areas</li>
+                <li><strong>Security Features Analysis:</strong> Correlating theft rates with vehicle security systems</li>
+                <li><strong>Economic Factors:</strong> Investigating relationship between economic conditions and theft rates</li>
+                <li><strong>Recovery Process:</strong> Analyzing factors that lead to successful vehicle recovery</li>
+                <li><strong>Real-time Monitoring:</strong> Integration with real-time crime reporting systems</li>
+              </ul>
+              <p class="project-text">
+                Future work could also explore international comparisons to identify best practices from other countries.
+              </p>
+            </div>
+            
+            <div class="text-center mt-8">
+              <a href="https://github.com/Lady-Evelyn/Motor-Vehicle-Thefts-Analysis" target="_blank" class="inline-block bg-blue-900 text-white px-6 py-3 rounded hover:bg-blue-800">View on GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ExpressMart Sales Project - Image on Right -->
+      <div id="expressmart-sales" class="project-container mt-16">
+        <div class="glass max-w-6xl mx-auto p-10 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-12">
+          
+          <!-- Text Content (Left) -->
+          <div class="text-container equal-height-column md:w-2/3">
+                  <h1 class="project-title text-2xl md:text-3xl font-bold mb-6 whitespace-nowrap" style="color:#0a0f2c;">
+ ExpressMart Sales Analytics
+</h1>
+
+            
+            <!-- Project Highlight -->
+            <div class="project-highlight mb-8">
+              <p class="project-text" style="color: #0a0f2c;">
+                This report analyzes transactional data from Express Mart, a growing e-commerce and retail business operating in major US cities. The analysis aims to enhance business performance by understanding customer purchase behavior, identifying sales trends, and optimizing operational efficiency across locations.
+              </p>
+            </div>
+            <div class="space-y-4 mb-8">
+              <p class="project-text">
+                Retail analytics provides critical insights for business growth:
+              </p>
+              <ul class="project-list">
+                <li>Helps identify high-performing products for inventory optimization</li>
+                <li>Enables targeted marketing campaigns based on customer behavior</li>
+                <li>Supports staffing decisions based on sales patterns</li>
+                <li>Identifies underperforming locations or product lines</li>
+                <li>Provides data-driven basis for expansion decisions</li>
+              </ul>
+              <p class="project-text">
+                For Express Mart specifically, these insights can help maintain their growth trajectory while improving operational efficiency.
+              </p>
+            </div>
+            <div class="space-y-4 mb-8">
+              <p class="project-text">
+                Opportunities for deeper analysis and implementation:
+              </p>
+              <ul class="project-list">
+                <li><strong>Price Elasticity:</strong> Analyzing how price changes affect sales volumes</li>
+                <li><strong>Market Basket Analysis:</strong> Identifying product affinities for better placement/promotions</li>
+                <li><strong>Customer Journey:</strong> Tracking cross-channel purchasing behavior</li>
+                <li><strong>Predictive Analytics:</strong> Forecasting demand for inventory management</li>
+                <li><strong>Real-time Dashboards:</strong> Implementing operational dashboards for store managers</li>
+              </ul>
+              <p class="project-text">
+                Integration with supply chain data could provide even more comprehensive insights for decision-making.
+              </p>
+            </div>
+            
+            <div class="text-center mt-8">
+              <a href="https://github.com/Lady-Evelyn/ExpressMart-Sales-Analytics" target="_blank" class="inline-block bg-blue-900 text-white px-6 py-3 rounded hover:bg-blue-800">View on GitHub</a>
+            </div>
+          </div>
+          
+          <!-- Image Section (Right) -->
+          <div class="image-container equal-height-column md:w-1/3">
+            <div class="image-content">
+              <div class="centered-image">
+                <img src="images/express.png" alt="ExpressMart Sales" class="portfolio-image" style="max-width: 90%;">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     
+
+
+    <div id="bank-term-deposit" class="project-container mt-16">
+  <div class="glass max-w-6xl mx-auto p-10 rounded-2xl flex flex-col md:flex-row justify-between items-center gap-12">
+    
+    <!-- Text Content (Left) -->
+    <div class="text-container equal-height-column md:w-2/3">
+      <h1 class="project-title text-2xl md:text-3xl font-bold mb-6 whitespace-nowrap" style="color:#0a0f2c;">
+  Bank Marketing Term Deposit Subscription Prediction
+</h1>
+
+      
+      <!-- Project Highlight -->
+      <div class="project-highlight mb-8">
+        <p class="project-text text-gray-800">
+          Financial institutions often run marketing campaigns to promote term deposit subscriptions. However, targeting the wrong audience leads to inefficiency, increased costs, and customer dissatisfaction. 
+          This project develops a predictive model that determines whether a client will subscribe to a term deposit based on personal, contact, and socio-economic characteristics.
+          The model helps banks optimize marketing strategy, reduce unnecessary outreach, and focus on high-conversion clients.
+        </p>
+      </div>
+
+      <div class="space-y-4 mb-8">
+        <p class="project-text text-gray-800 font-semibold">
+          Objective:
+        </p>
+        <ul class="project-list list-disc pl-5 space-y-2 text-gray-700">
+          <li>Build a machine learning model that accurately predicts client subscription to term deposits.</li>
+          <li>Use Python libraries (<strong>pandas</strong>, <strong>scikit-learn</strong>, <strong>matplotlib</strong>, <strong>seaborn</strong>) for data cleaning, EDA, and model training.</li>
+          <li>Compare models such as <strong>Logistic Regression, Random Forest, and XGBoost</strong> to select the best-performing one.</li>
+          <li>Evaluate performance using <strong>precision, recall, F1-score, and ROC-AUC</strong> metrics.</li>
+          <li>Generate actionable insights for better targeting and campaign efficiency.</li>
+        </ul>
+      </div>
+
+      <div class="space-y-4 mb-8">
+        <p class="project-text text-gray-800 font-semibold">
+          Key Insights:
+        </p>
+        <ul class="project-list list-disc pl-5 space-y-2 text-gray-700">
+          <li>Clients with higher balance and specific job types were more likely to subscribe.</li>
+          <li>Duration of last contact strongly influenced subscription probability.</li>
+          <li>Optimized targeting could reduce campaign cost by over 20% while improving conversion rate.</li>
+        </ul>
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="https://github.com/Lady-Evelyn/Bank-Marketing-Campaign-Analysis-Subscription-Prediction-Report" target="_blank" 
+           class="inline-block bg-blue-900 text-white px-6 py-3 rounded hover:bg-blue-800">
+          View on GitHub
+        </a>
+      </div>
+    </div>
+    
+    <!-- Image Section (Right) -->
+    <div class="image-container equal-height-column md:w-1/3 flex justify-center">
+      <div class="image-content flex items-center justify-center">
+        <img src="images/bank_1.png" 
+             alt="Bank Marketing Term Deposit Project" 
+             class="portfolio-image object-contain rounded-xl shadow-md"
+             style="max-width: 95%; max-height: 500px;">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </section>
+
+  <!-- Back to Top Button -->
+  <button onclick="topFunction()" id="backToTopBtn" class="back-to-top" title="Go to top">
+    ↑
+  </button>
+
+  <script>
+    // Back to top button functionality
+    window.onscroll = function() {scrollFunction()};
+    
+    function scrollFunction() {
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        document.getElementById("backToTopBtn").style.display = "block";
+      } else {
+        document.getElementById("backToTopBtn").style.display = "none";
+      }
+    }
+    
+    function topFunction() {
+      document.body.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+    }
+  </script>
+
+<br>
+  <!-- Back to Projects Button -->
+  <div class="mt-8 text-center">
+    <a href="projects.html" class="inline-block bg-[#0b0c2a] text-white px-6 py-3 rounded hover:bg-[#1a1c40]">Back to All Projects</a>
+  </div>
+
+  
+    v
+  <!-- Footer -->
+  <footer class="bg-black text-white py-10 mt-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+      <!-- Left Section -->
+      <div class="mb-6 md:mb-0 text-center md:text-left">
+        <h3 class="text-xl font-semibold mb-2">Evelyn Boadu</h3>
+        <p class="text-gray-400">Data & Growth Analyst</p>
+      </div>
+
+      <!-- Middle Section -->
+      <div class="mb-6 md:mb-0">
+        <div class="flex justify-center space-x-6">
+          <a href="#" class="text-gray-400 hover:text-white transition">LinkedIn</a>
+          <a href="#" class="text-gray-400 hover:text-white transition">GitHub</a>
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div class="text-center md:text-right">
+        <p class="text-gray-400">Get in touch:</p>
+        <a href="mailto:sboaduevelyn@gmail.com" class="text-white font-semibold">sboaduevelyn@gmail.com</a>
+      </div>
+    </div>
+    
+    <!-- Copyright -->
+    <div class="max-w-6xl mx-auto px-6 mt-8 pt-8 border-t border-gray-800">
+      <div class="text-center text-gray-500 text-sm">
+        © 2025 Evelyn Boadu. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+</html>

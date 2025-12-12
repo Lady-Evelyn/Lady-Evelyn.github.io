@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Me | Evelyn Boadu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Glass Navigation */
+    .glass-header {
+      background: rgba(245, 245, 245, 0.95); /* darker tint for readability */
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #d1d5db;
+      color: rgb(5, 5, 5); /* ensures nav text is white */
+    }
+
+    nav-bar {
+      background: rgba(245, 245, 245, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #d1d5db;
+    }
+    /* Glass effect for form & social section */
+    .glass-box {
+      background: rgba(80, 80, 80, 0.35); /* stronger tint for form readability */
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 1.5rem;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white; /* force white text inside */
+    }
+
+    /* Form Inputs */
+    .glass-box input,
+    .glass-box textarea {
+      background: rgba(167, 166, 166, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .glass-box input::placeholder,
+    .glass-box textarea::placeholder {
+      color: #ddd;
+    }
+
+    /* Social Icons Hover */
+    .icon-link img {
+      transition: transform 0.3s ease;
+      filter: brightness(0) invert(1); /* makes icons white */
+    }
+
+    .icon-link:hover img {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body class="text-white">
+
+  <!-- Glass Navigation Bar -->
+  <header class="glass-header fixed top-0 left-0 right-0 z-50 px-6 py-4">
+    <div class="flex justify-between items-center max-w-7xl mx-auto">
+      <div class="text-xl font-bold">Evelyn Boadu</div>
+      <nav class="space-x-6">
+        <a href="index.html" class="hover:text-[#fbbf24] font-medium">Home</a>
+        <a href="about-me.html" class="hover:text-[#fbbf24] font-medium">About Me</a>
+        <a href="projects.html" class="hover:text-[#fbbf24] font-medium">Projects</a>
+        <a href="#contact" class="hover:text-[#fbbf24] font-medium">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Background Wrapper -->
+  <div class="min-h-screen bg-cover bg-center"
+    style="background-image: url('https://i.pinimg.com/1200x/f8/bf/c4/f8bfc46208b1b6db2502b5a3800be22b.jpg');">
+
+    <!-- Contact Section -->
+    <section id="contact" class="pt-32 px-6 sm:px-12 md:px-24 max-w-5xl mx-auto">
+      <div class="glass-box p-10 rounded-2xl">
+        <h2 class="text-3xl font-bold mb-6">Get in Touch</h2>
+        <p class="text-lg mb-6">
+          Thank you for taking the time to read through my portfolio. <br>
+          I would love to hear from you! <br>I'm always open to new opportunities, collaborations, and meaningful conversations,
+          whether it's about data analytics, business intelligence, sustainability, or tech-driven solutions.
+        </p>
+        <p class="text-lg mb-8">
+          Feel free to reach out via the form below or email me directly.<br> I look forward to connecting with you!
+        </p>
+
+        <!-- Working Contact Form (Formspree) -->
+        <form action="https://formspree.io/f/mvgqbpjn" method="POST" class="space-y-4">
+          <input type="text" name="name" placeholder="Your Name" required
+            class="w-full p-3 rounded-lg" />
+          <input type="email" name="email" placeholder="Your Email" required
+            class="w-full p-3 rounded-lg" />
+          <textarea name="message" placeholder="Your Message" required
+            class="w-full p-3 rounded-lg h-40"></textarea>
+          <button type="submit"
+            class="bg-[#fbbf24] text-black font-semibold px-6 py-3 rounded-lg hover:bg-[#d97706]">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+
+    
+  </div>
+<br>
+<br>
+
+  
+
+  <!-- Footer -->
+  <footer class="bg-black text-white py-10 mt-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+      <!-- Left Section -->
+      <div class="mb-6 md:mb-0 text-center md:text-left">
+        <h3 class="text-xl font-semibold mb-2">Evelyn Boadu</h3>
+        <p class="text-gray-400">Data & Growth Analyst</p>
+      </div>
+
+      <!-- Middle Section -->
+      <div class="mb-6 md:mb-0">
+        <div class="flex justify-center space-x-6">
+          <a href="#" class="text-gray-400 hover:text-white transition">LinkedIn</a>
+          <a href="#" class="text-gray-400 hover:text-white transition">GitHub</a>
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div class="text-center md:text-right">
+        <p class="text-gray-400">Get in touch:</p>
+        <a href="mailto:sboaduevelyn@gmail.com" class="text-white font-semibold">sboaduevelyn@gmail.com</a>
+      </div>
+    </div>
+    
+    <!-- Copyright -->
+    <div class="max-w-6xl mx-auto px-6 mt-8 pt-8 border-t border-gray-800">
+      <div class="text-center text-gray-500 text-sm">
+        © 2025 Evelyn Boadu. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+
+</html>
